@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The PowerShift - Serendell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --green: #00c57a;
+      --green-dark: #009d61;
+      --gray-light: #f4f4f4;
+      --gray-mid: #888;
+      --text: #1a1a1a;
+      --radius: 16px;
+      --accent-blue: #1e90ff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      z-index: 1000;
+      background: transparent;
+      transition: all 0.4s;
+    }
+
+    .nav.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,197,122,0.1);
+    }
+
+    .nav-logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.8px;
+    }
+
+    .nav-logo span { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      gap: 42px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--green);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: var(--black) !important;
+      padding: 11px 28px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: all 0.3s !important;
+      box-shadow: 0 4px 15px rgba(0,197,122,0.3);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,197,122,0.4);
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,197,122,0.15) 50%, rgba(0,0,0,0.75) 100%),
+        url('https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1800&q=80') center/cover no-repeat;
+      animation: heroZoom 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.15); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+      max-width: 900px;
+      padding: 0 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,197,122,0.2);
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2.5px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2.5vw, 24px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: var(--black);
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,197,122,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0,197,122,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.6);
+      color: var(--white);
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ─── CHARGING CAR ANIMATIONS ─── */
+    @keyframes headlightPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes headlightGlowPulse {
+      0%, 100% { r: 8px; opacity: 0.3; }
+      50% { r: 11px; opacity: 0.7; }
+    }
+
+    @keyframes headlightColorShift {
+      0% { fill: #FFD700; }
+      50% { fill: #00ffff; }
+      100% { fill: #00ffff; }
+    }
+
+    @keyframes batteryGlowPulse {
+      0%, 100% { opacity: 0; filter: drop-shadow(0 0 4px rgba(0,197,122,0.4)); }
+      50% { opacity: 0.8; filter: drop-shadow(0 0 12px rgba(0,197,122,0.8)); }
+    }
+
+    @keyframes plugGlowPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes plugInnerGlow {
+      0%, 100% { opacity: 0.5; stroke-width: 2px; }
+      50% { opacity: 1; stroke-width: 3px; }
+    }
+
+    @keyframes particleOrbit1 {
+      0% { transform: translate(0, -8px) rotate(0deg) translate(10px) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(0, -8px) rotate(360deg) translate(10px) rotate(-360deg); opacity: 0; }
+    }
+
+    @keyframes particleOrbit2 {
+      0% { transform: translate(0, -8px) rotate(90deg) translate(10px) rotate(-90deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(0, -8px) rotate(450deg) translate(10px) rotate(-450deg); opacity: 0; }
+    }
+
+    @keyframes particleOrbit3 {
+      0% { transform: translate(0, -8px) rotate(180deg) translate(10px) rotate(-180deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(0, -8px) rotate(540deg) translate(10px) rotate(-540deg); opacity: 0; }
+    }
+
+    @keyframes particleOrbit4 {
+      0% { transform: translate(0, -8px) rotate(270deg) translate(10px) rotate(-270deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(0, -8px) rotate(630deg) translate(10px) rotate(-630deg); opacity: 0; }
+    }
+
+    @keyframes carAccelerate {
+      0% { transform: translateX(0) scaleY(1); }
+      50% { transform: translateX(25px) scaleY(0.98); }
+      100% { transform: translateX(0) scaleY(1); }
+    }
+
+    @keyframes carVibrate {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-1px); }
+      75% { transform: translateX(1px); }
+    }
+
+    @keyframes chargeColorTransition {
+      0% { fill: #ff4444; }
+      25% { fill: #ff9944; }
+      50% { fill: #ffdd44; }
+      75% { fill: #88ff44; }
+      100% { fill: #00c57a; }
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: linear-gradient(90deg, var(--black) 0%, #0f2020 100%);
+      padding: 60px 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      border-top: 1px solid rgba(0,197,122,0.1);
+      border-bottom: 1px solid rgba(0,197,122,0.1);
+    }
+
+    .stat-item { padding: 24px; }
+
+    .stat-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat-label {
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      padding: 140px 48px;
+    }
+
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    .section h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(40px, 4.5vw, 64px);
+      font-weight: 700;
+      letter-spacing: -1.8px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    .section p.lead {
+      font-size: 18px;
+      color: var(--gray-mid);
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* ─── MAP SECTION ─── */
+    .map-section {
+      background: linear-gradient(180deg, var(--black) 0%, #0f2020 100%);
+      padding: 140px 48px;
+      color: var(--white);
+      border-top: 1px solid rgba(0,197,122,0.1);
+    }
+
+    .map-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+
+    .map-section h2 { color: var(--white); }
+    .map-section p.lead { color: rgba(255,255,255,0.6); }
+
+    .map-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-symbol {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-active { background: var(--green); box-shadow: 0 0 8px rgba(0,197,122,0.6); }
+
+    .map-container {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 580px;
+      position: relative;
+      background: linear-gradient(135deg, #0f2020 0%, #1a3a2a 100%);
+      border: 2px solid rgba(0,197,122,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .map-overlay-ui {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 18px 24px;
+      color: white;
+      font-size: 13px;
+      z-index: 10;
+      border: 1px solid rgba(0,197,122,0.2);
+    }
+
+    .map-overlay-ui strong {
+      display: block;
+      font-size: 24px;
+      color: var(--green);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .veridora-map {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .veridora-map svg {
+      width: 100%;
+      height: 100%;
+      max-width: 700px;
+      max-height: 520px;
+      filter: drop-shadow(0 0 20px rgba(0,197,122,0.15));
+    }
+
+    /* ─── CHARGING SIMULATOR ─── */
+    .charging-section {
+      background: linear-gradient(180deg, #f8f9fa 0%, var(--white) 100%);
+    }
+
+    .charging-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .simulator-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px;
+      border: 2px solid #e0e0e0;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+
+    .simulator-box:hover {
+      border-color: var(--green);
+      box-shadow: 0 20px 60px rgba(0,197,122,0.12);
+    }
+
+    .simulator-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 32px;
+    }
+
+    .car-display {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .car-svg {
+      width: 100%;
+      height: auto;
+      max-width: 360px;
+      margin: 0 auto;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.1));
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* Charging car acceleration effect */
+    .car-svg.charging {
+      animation: carAccelerate 1.2s ease-in-out infinite;
+    }
+
+    /* Headlight animations */
+    .headlight-left, .headlight-right {
+      animation: headlightPulse 2s ease-in-out infinite, headlightColorShift 2s ease-in-out infinite;
+      transition: opacity 0.3s;
+    }
+
+    .headlight-glow-left, .headlight-glow-right {
+      animation: headlightGlowPulse 2s ease-in-out infinite;
+      transition: opacity 0.3s;
+    }
+
+    /* Battery fill with color transition */
+    .battery-fill {
+      animation: chargeColorTransition 3s ease-in-out infinite;
+      transition: width 0.5s ease;
+    }
+
+    /* Battery glow effect */
+    .battery-glow-bg {
+      animation: batteryGlowPulse 1.5s ease-in-out infinite;
+    }
+
+    /* Charging plug animations */
+    .charging-plug {
+      transition: opacity 0.3s ease;
+      animation: none;
+    }
+
+    .charging-plug.active {
+      opacity: 1 !important;
+      animation: plugGlowPulse 1.5s ease-in-out infinite;
+    }
+
+    .plug-glow {
+      animation: plugInnerGlow 1.5s ease-in-out infinite;
+    }
+
+    /* Charging particles */
+    .charging-particles {
+      transition: opacity 0.3s ease;
+    }
+
+    .charging-particles.active {
+      opacity: 1 !important;
+    }
+
+    .particle {
+      transform-origin: 0 0;
+    }
+
+    .particle-1 {
+      animation: particleOrbit1 2.5s linear infinite;
+    }
+
+    .particle-2 {
+      animation: particleOrbit2 2.8s linear infinite;
+    }
+
+    .particle-3 {
+      animation: particleOrbit3 2.5s linear infinite;
+    }
+
+    .particle-4 {
+      animation: particleOrbit4 2.8s linear infinite;
+    }
+
+    .car-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-row {
+      background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      border: 1.5px solid #e0e0e0;
+      transition: all 0.3s;
+    }
+
+    .stat-row:hover {
+      border-color: var(--green);
+      background: linear-gradient(135deg, #f0f8f6 0%, #e8f5f2 100%);
+    }
+
+    .stat-row span:first-child {
+      display: block;
+      font-size: 11px;
+      color: var(--gray-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .stat-row span:last-child {
+      display: block;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .simulator-controls {
+      display: flex;
+      gap: 12px;
+    }
+
+    .charge-btn {
+      flex: 1;
+      padding: 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .charge-btn:hover {
+      transform: scale(1.05) translateY(-4px);
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 12px 30px rgba(0, 197, 122, 0.15);
+    }
+
+    .charge-btn.active {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-color: var(--green);
+      color: white;
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(0, 197, 122, 0.3);
+    }
+
+    .charging-features {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .charge-feature {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .charge-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0,197,122,0.15), rgba(0,197,122,0.05));
+      border: 2px solid rgba(0,197,122,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .charge-feature h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .charge-feature p { font-size: 14px; color: var(--gray-mid); line-height: 1.7; }
+
+    /* ─── AMENITIES ─── */
+    .amenities-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, var(--white) 100%);
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 80px;
+    }
+
+    .amenity-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px 28px;
+      text-align: center;
+      border: 2px solid #f0f0f0;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .amenity-card:hover {
+      transform: scale(1.05) translateY(-10px);
+      border-color: var(--green);
+      background: linear-gradient(135deg, rgba(0,197,122,0.03) 0%, rgba(0,197,122,0.02) 100%);
+      box-shadow: 0 20px 50px rgba(0,197,122,0.2);
+    }
+
+    .amenity-icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+      display: block;
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .amenity-card:hover .amenity-icon {
+      transform: scale(1.15) rotateZ(5deg);
+    }
+
+    .amenity-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .amenity-card p {
+      font-size: 14px;
+      color: var(--gray-mid);
+      line-height: 1.7;
+    }
+
+    /* ─── COMMUNITY ─── */
+    .community-section {
+      background: var(--white);
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 80px;
+    }
+
+    .community-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid #f0f0f0;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .community-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--green);
+      box-shadow: 0 20px 50px rgba(0,197,122,0.15);
+    }
+
+    .card-image {
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .card-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 100%);
+    }
+
+    .card-body { padding: 32px; }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 14px;
+    }
+
+    .card-body h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+    .card-body p { font-size: 14px; color: var(--gray-mid); line-height: 1.75; }
+
+    .card-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px solid #f0f0f0;
+    }
+
+    .person-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), #006644);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,197,122,0.3);
+    }
+
+    .person-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .person-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .person-role { font-size: 12px; color: var(--gray-mid); }
+
+    /* ─── SUSTAINABILITY ─── */
+    .sustain-section {
+      background: linear-gradient(180deg, var(--black) 0%, #0f2020 100%);
+      color: var(--white);
+      border-top: 1px solid rgba(0,197,122,0.1);
+    }
+
+    .sustain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .sustain-visual {
+      position: relative;
+      height: 450px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a3a2a 0%, #0f2020 100%);
+      border: 2px solid rgba(0,197,122,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .sustain-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: none;
+      pointer-events: none;
+    }
+
+    /* Video Experience Styles */
+    .video-experience {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-scene {
+      position: absolute;
+      width: 100%;
+      height: 80%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      pointer-events: none;
+    }
+
+    .video-scene.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .scene-content {
+      text-align: center;
+      animation: sceneEnter 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    @keyframes sceneEnter {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .scene-emoji {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: emojiFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes emojiFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .scene-text h3 {
+      font-size: 28px;
+      color: var(--white);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .scene-text p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+    }
+
+    .video-controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 400px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 12px 16px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .video-btn {
+      background: var(--green);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .video-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 197, 122, 0.3);
+    }
+
+    .video-progress {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--green-dark));
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .scene-counter {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      min-width: 35px;
+    }
+
+    .sustain-section h2 { color: var(--white); max-width: 550px; }
+    .sustain-section p.lead { color: rgba(255,255,255,0.6); }
+
+    .sustain-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sustain-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(0,197,122,0.3);
+      border-radius: 12px;
+      padding: 20px 24px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+
+    .sustain-item:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--green);
+    }
+
+    .sustain-icon { font-size: 28px; width: 40px; text-align: center; flex-shrink: 0; }
+    .sustain-text { font-size: 14px; color: rgba(255,255,255,0.8); }
+    .sustain-text strong { color: white; display: block; font-size: 16px; margin-bottom: 4px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(0,197,122,0.1);
+      padding: 80px 48px 50px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .nav-logo { margin-bottom: 16px; display: block; font-size: 22px; }
+    .footer-brand p { font-size: 13px; line-height: 1.8; }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--green); }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    /* ─── CHATBOT ─── */
+    .chat-fab {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: var(--black);
+      border: none;
+      cursor: pointer;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0,197,122,0.4);
+      z-index: 2000;
+      transition: all 0.3s;
+    }
+
+    .chat-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 16px 48px rgba(0,197,122,0.5);
+    }
+
+    .chat-fab .chat-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-window {
+      position: fixed;
+      bottom: 110px;
+      right: 32px;
+      width: 400px;
+      height: 580px;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.9) translateY(30px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chat-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--black), #1a1a1a);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid rgba(0,197,122,0.1);
+    }
+
+    .chat-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,197,122,0.3);
+    }
+
+    .chat-header-text { flex: 1; }
+    .chat-header-text strong { color: white; font-size: 15px; display: block; margin-bottom: 2px; }
+    .chat-header-text span { color: var(--green); font-size: 11px; font-weight: 600; }
+
+    .chat-close {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      transition: color 0.2s;
+    }
+
+    .chat-close:hover { color: white; }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #fafafa;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .msg-bot {
+      background: white;
+      border: 1.5px solid #e0e0e0;
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      background: var(--green);
+      color: var(--black);
+      align-self: flex-end;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-suggestions {
+      padding: 12px 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: white;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .suggestion-chip {
+      background: #f4f4f4;
+      border: none;
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+
+    .suggestion-chip:hover {
+      background: var(--green);
+      color: var(--black);
+    }
+
+    .chat-input-area {
+      padding: 14px 16px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 50px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .chat-input:focus {
+      border-color: var(--green);
+      background: rgba(0,197,122,0.05);
+    }
+
+    .chat-send {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green);
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .chat-send:hover {
+      background: var(--green-dark);
+      transform: scale(1.05);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .section { padding: 100px 24px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 40px 0; }
+      .map-header { grid-template-columns: 1fr; gap: 50px; }
+      .charging-grid { grid-template-columns: 1fr; gap: 60px; }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .community-grid { grid-template-columns: 1fr; }
+      .sustain-grid { grid-template-columns: 1fr; gap: 60px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .chat-window { width: calc(100vw - 32px); right: 16px; }
+      .hero h1 { font-size: clamp(40px, 6vw, 60px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="nav" id="navbar">
+  <div class="nav-logo">Power<span>Shift</span></div>
+  <ul class="nav-links">
+    <li><a href="#stations">Serendell</a></li>
+    <li><a href="#charging">Charging</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#sustainability">Sustainability</a></li>
+    <li><a href="#" class="nav-cta">Find a Station</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Next-Generation Energy</div>
+    <h1>The Power Shift</h1>
+    <p>Serendell is where clean energy meets coastal innovation. Charging infrastructure designed by the community, powered by nature, built to last.</p>
+    <div class="hero-btns">
+      <a href="#stations" class="btn-primary">Explore Serendell</a>
+      <a href="#community" class="btn-outline">Our Impact</a>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ Scroll to discover</div>
+</section>
+
+<!-- ─── STATS ─── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number" data-target="4">0</div>
+    <div class="stat-label">Stations Active</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" data-target="1200">0</div>
+    <div class="stat-label">Jobs Created</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" data-target="92">0</div>
+    <div class="stat-label">% Renewable</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" data-target="300">0</div>
+    <div class="stat-label">Conservation Jobs</div>
+  </div>
+</div>
+
+<!-- ─── MAP SECTION ─── -->
+<section class="map-section" id="stations">
+  <div class="section-inner">
+    <div class="map-header">
+      <div>
+        <div class="section-tag">🌊 Serendell Urban Network</div>
+        <h2>Coastal Infrastructure Redefined</h2>
+        <p class="lead">Seamlessly integrated charging hubs across Serendell's forests, cities, and waterfront. Every location tells a story of community-first innovation.</p>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-symbol" style="background:#FFD700;border-radius:2px"></div> Cities</div>
+        <div class="legend-item"><div class="legend-symbol" style="background:#8B4513;border-radius:2px"></div> Manufacturing</div>
+        <div class="legend-item"><div class="legend-symbol" style="background:#228B22;border-radius:50%"></div> Forests</div>
+        <div class="legend-item"><div class="legend-symbol" style="background:#4169E1;border-radius:2px"></div> Port</div>
+        <div class="legend-item"><div class="legend-symbol" style="background:#1E90FF;border-radius:50%"></div> Offshore</div>
+        <div class="legend-item"><div class="legend-dot dot-active"></div> PowerShift Hub</div>
+      </div>
+    </div>
+    <div class="map-container">
+      <div class="map-overlay-ui">
+        <strong>Serendell</strong>
+        Coastal + Forest Hub
+      </div>
+      <div class="veridora-map">
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background Grid (City) -->
+          <defs>
+            <pattern id="cityGrid" x="40" y="40" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,197,122,0.1)" stroke-width="1"/>
+            </pattern>
+          </defs>
+
+          <!-- Ocean/Water on right -->
+          <rect x="600" y="50" width="150" height="500" fill="#1E90FF" opacity="0.2"/>
+          <path d="M 600 50 L 600 550" stroke="#00c57a" stroke-width="4" stroke-dasharray="8,8"/>
+          <text x="675" y="300" font-size="20" font-weight="700" fill="rgba(30,144,255,0.3)" text-anchor="middle">OCEAN</text>
+
+          <!-- City Grid Layout -->
+          <rect x="60" y="80" width="520" height="480" fill="url(#cityGrid)"/>
+
+          <!-- Buildings/Districts -->
+          <rect x="80" y="100" width="80" height="100" fill="#FFD700" opacity="0.8" rx="4"/>
+          <text x="120" y="160" font-size="11" fill="#000" text-anchor="middle" font-weight="700">Downtown</text>
+
+          <rect x="200" y="120" width="100" height="120" fill="#FFD700" opacity="0.7" rx="4"/>
+          <text x="250" y="190" font-size="11" fill="#000" text-anchor="middle" font-weight="700">District</text>
+
+          <rect x="350" y="140" width="90" height="110" fill="#FFD700" opacity="0.75" rx="4"/>
+          <text x="395" y="200" font-size="10" fill="#000" text-anchor="middle" font-weight="700">Quarter</text>
+
+          <!-- Manufacturing -->
+          <g>
+            <rect x="80" y="280" width="70" height="80" fill="#8B4513" opacity="0.75" rx="3"/>
+            <text x="115" y="325" font-size="10" fill="white" text-anchor="middle" font-weight="700">Mfg</text>
+            <polygon points="115,280 120,265 125,280" fill="#8B4513" opacity="0.8"/>
+          </g>
+
+          <!-- Forest Zones -->
+          <circle cx="180" cy="400" r="60" fill="#228B22" opacity="0.6"/>
+          <circle cx="280" cy="450" r="70" fill="#228B22" opacity="0.65"/>
+          <circle cx="450" cy="380" r="55" fill="#228B22" opacity="0.6"/>
+          <text x="180" y="410" font-size="12" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="700">Forest</text>
+
+          <!-- Port -->
+          <rect x="520" y="480" width="60" height="50" fill="#4169E1" opacity="0.8" rx="3"/>
+          <text x="550" y="510" font-size="10" fill="white" text-anchor="middle" font-weight="700">Port</text>
+
+          <!-- Offshore Platform -->
+          <circle cx="680" cy="180" r="16" fill="#1E90FF" opacity="0.9" stroke="#00c57a" stroke-width="2"/>
+          <line x1="680" y1="196" x2="680" y2="215" stroke="#1E90FF" stroke-width="2"/>
+          <text x="680" y="240" font-size="10" fill="rgba(30,144,255,0.8)" text-anchor="middle" font-weight="600">Offshore</text>
+
+          <!-- PowerShift Stations -->
+          <circle cx="240" cy="280" r="10" fill="#00c57a" stroke="#ffffff" stroke-width="2"/>
+          <text x="240" y="310" font-size="11" fill="#00c57a" text-anchor="middle" font-weight="700">Coastal</text>
+          <text x="240" y="325" font-size="9" fill="rgba(255,255,255,0.7)" text-anchor="middle">Hub</text>
+
+          <circle cx="380" cy="380" r="10" fill="#00c57a" stroke="#ffffff" stroke-width="2"/>
+          <text x="380" y="410" font-size="11" fill="#00c57a" text-anchor="middle" font-weight="700">Forest</text>
+          <text x="380" y="425" font-size="9" fill="rgba(255,255,255,0.7)" text-anchor="middle">Hub</text>
+
+          <!-- Legend -->
+          <text x="70" y="560" font-size="12" fill="rgba(255,255,255,0.6)" font-weight="600">🌍 Serendell: Solar + Hydropower | 300+ Conservation Jobs | Sustainable & Community-Driven</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHARGING SIMULATOR ─── -->
+<section class="section charging-section" id="charging">
+  <div class="section-inner">
+    <div class="charging-grid">
+      <div class="simulator-box">
+        <div class="simulator-title">⚡ Live Charging Demo</div>
+        <div class="car-display">
+          <svg viewBox="0 0 400 180" class="car-svg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Modern EV Car with Enhanced Lighting -->
+            <defs>
+              <!-- Glow filters for lighting effects -->
+              <filter id="headlightGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <filter id="batteryGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <filter id="plugGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <!-- Gradient for car body shading -->
+              <linearGradient id="carBodyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+
+            <!-- Car Body (sleek, aerodynamic shape) -->
+            <path d="M 120 110 Q 100 105 95 115 L 95 130 Q 100 135 120 135 Q 300 135 305 130 L 305 115 Q 300 105 280 110 Q 200 100 120 110 Z"
+                  fill="url(#carBodyGradient)" stroke="#00c57a" stroke-width="1.5"/>
+
+            <!-- Windshield (curved, modern) -->
+            <path d="M 150 100 Q 170 80 200 80 Q 230 80 250 100"
+                  fill="#e8f4f8" opacity="0.5" stroke="none"/>
+
+            <!-- Front window tint -->
+            <polygon points="150,100 170,85 230,85 250,100" fill="#00c57a" opacity="0.08"/>
+
+            <!-- Side Windows -->
+            <polygon points="200,95 220,88 235,88 230,100" fill="#e8f4f8" opacity="0.4"/>
+            <polygon points="240,100 260,93 270,100" fill="#e8f4f8" opacity="0.35"/>
+
+            <!-- Battery Indicator Box -->
+            <rect x="160" y="104" width="120" height="20" rx="4" fill="#0a1a15" stroke="#00c57a" stroke-width="1.5"/>
+
+            <!-- Battery Fill (animated with glow) -->
+            <rect class="battery-fill" x="163" y="107" width="0" height="14" rx="2" fill="#00c57a" filter="url(#batteryGlow)"/>
+
+            <!-- Battery Glow Background (pulsing effect) -->
+            <rect class="battery-glow-bg" x="160" y="104" width="120" height="20" rx="4" fill="none" stroke="#00c57a" stroke-width="1.5" opacity="0" filter="url(#batteryGlow)"/>
+
+            <!-- Left Wheel -->
+            <circle cx="125" cy="145" r="17" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+            <circle cx="125" cy="145" r="11" fill="#333"/>
+            <circle cx="125" cy="145" r="8" fill="#555" opacity="0.5"/>
+
+            <!-- Right Wheel -->
+            <circle cx="275" cy="145" r="17" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+            <circle cx="275" cy="145" r="11" fill="#333"/>
+            <circle cx="275" cy="145" r="8" fill="#555" opacity="0.5"/>
+
+            <!-- Left Headlight (animated glow) -->
+            <circle cx="105" cy="108" r="6" fill="#00ffff" opacity="0.9" filter="url(#headlightGlow)" class="headlight-left"/>
+            <circle cx="105" cy="108" r="8" fill="none" stroke="#00ffff" stroke-width="1" opacity="0.6" class="headlight-glow-left"/>
+
+            <!-- Right Headlight (animated glow) -->
+            <circle cx="295" cy="108" r="6" fill="#00ffff" opacity="0.9" filter="url(#headlightGlow)" class="headlight-right"/>
+            <circle cx="295" cy="108" r="8" fill="none" stroke="#00ffff" stroke-width="1" opacity="0.6" class="headlight-glow-right"/>
+
+            <!-- Charging Plug (animated with glow and particles) -->
+            <g class="charging-plug" opacity="0" filter="url(#plugGlow)">
+              <!-- Plug body -->
+              <rect x="310" y="100" width="22" height="28" fill="#00c57a" rx="3" stroke="#00ff88" stroke-width="1.5"/>
+              <!-- Plug connector point -->
+              <circle cx="321" cy="133" r="2.5" fill="#00ff88"/>
+              <!-- Plug glow -->
+              <rect class="plug-glow" x="310" y="100" width="22" height="28" fill="none" stroke="#00c57a" stroke-width="2" rx="3" opacity="0.8"/>
+            </g>
+
+            <!-- Charging Particles (animated circles around plug) -->
+            <g class="charging-particles" opacity="0">
+              <circle class="particle particle-1" cx="330" cy="105" r="1.5" fill="#00ff88"/>
+              <circle class="particle particle-2" cx="335" cy="115" r="1.5" fill="#00ff88"/>
+              <circle class="particle particle-3" cx="330" cy="125" r="1.5" fill="#00ff88"/>
+              <circle class="particle particle-4" cx="335" cy="135" r="1.5" fill="#00ff88"/>
+            </g>
+
+            <!-- Car accent line (sleek detail) -->
+            <line x1="115" y1="105" x2="285" y2="105" stroke="#00c57a" stroke-width="0.5" opacity="0.5"/>
+          </svg>
+          <div class="car-stats">
+            <div class="stat-row">
+              <span>Battery</span>
+              <span class="battery-percent">0%</span>
+            </div>
+            <div class="stat-row">
+              <span>Time Left</span>
+              <span class="time-left">30 min</span>
+            </div>
+            <div class="stat-row">
+              <span>Power</span>
+              <span class="power-output">0 kW</span>
+            </div>
+          </div>
+        </div>
+        <div class="simulator-controls">
+          <button class="charge-btn" onclick="startCharging()">Start</button>
+          <button class="charge-btn" onclick="stopCharging()">Pause</button>
+          <button class="charge-btn" onclick="resetCharging()">Reset</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-tag">⚡ Smart Charging Network</div>
+        <h2>Charge in 30 Minutes</h2>
+        <p class="lead">Watch your EV come alive with Serendell's ultra-fast 350kW charging hubs powered entirely by solar and coastal hydropower.</p>
+
+        <div class="charging-features" style="margin-top:50px">
+          <div class="charge-feature">
+            <div class="charge-icon">⚡</div>
+            <div>
+              <h3>350 kW Peak Power</h3>
+              <p>Full charge in 30 minutes. DC fast charging available 24/7 with zero grid dependency through solar + hydropower integration.</p>
+            </div>
+          </div>
+          <div class="charge-feature">
+            <div class="charge-icon">📱</div>
+            <div>
+              <h3>Real-Time Monitoring</h3>
+              <p>Live app integration shows exact charge time, energy cost, and carbon offset. Notifications alert you when ready.</p>
+            </div>
+          </div>
+          <div class="charge-feature">
+            <div class="charge-icon">🌍</div>
+            <div>
+              <h3>100% Renewable Energy</h3>
+              <p>Every charge is powered by solar panels + coastal hydropower. Battery storage enables sustainable 24/7 operation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── AMENITIES ─── -->
+<section class="section amenities-section">
+  <div class="section-inner">
+    <div class="section-tag">🏪 Premium Station Experience</div>
+    <h2>Comfort While You Charge</h2>
+    <p class="lead">Waiting is a thing of the past. Every PowerShift hub is a community gathering space with food, WiFi, rest areas, and local vendor markets.</p>
+
+    <div class="amenities-grid">
+      <div class="amenity-card" onclick="openAmenityModal('food')" style="cursor: pointer;">
+        <div class="amenity-icon">🍕</div>
+        <h3>Food & Drinks</h3>
+        <p>Local café with fresh snacks. Every purchase supports neighborhood businesses.</p>
+      </div>
+
+      <div class="amenity-card" onclick="openAmenityModal('seating')" style="cursor: pointer;">
+        <div class="amenity-icon">🛋️</div>
+        <h3>Comfortable Seating</h3>
+        <p>Climate-controlled lounges with charging stations for your devices. Work or relax.</p>
+      </div>
+
+      <div class="amenity-card" onclick="openAmenityModal('facilities')" style="cursor: pointer;">
+        <div class="amenity-icon">🚻</div>
+        <h3>Full Facilities</h3>
+        <p>Clean bathrooms with showers. Everything you need for a long journey.</p>
+      </div>
+
+      <div class="amenity-card" onclick="openAmenityModal('market')" style="cursor: pointer;">
+        <div class="amenity-icon">🏪</div>
+        <h3>Vendor Market</h3>
+        <p>Artisan shops & street vendors. 100% revenue stays in the community.</p>
+      </div>
+
+      <div class="amenity-card" onclick="openAmenityModal('rest')" style="cursor: pointer;">
+        <div class="amenity-icon">😴</div>
+        <h3>Rest Pods</h3>
+        <p>Safe, private nap pods for tired drivers. Recovery spaces built for comfort.</p>
+      </div>
+
+      <div class="amenity-card" onclick="initWiFiAccess()" style="cursor: pointer;">
+        <div class="amenity-icon">📶</div>
+        <h3>Free WiFi</h3>
+        <p>High-speed internet. Stream, work, video call. Unlimited bandwidth.</p>
+      </div>
+
+      <div class="amenity-card" onclick="toggleLoyaltyModal()" style="cursor: pointer;">
+        <div class="amenity-icon">🎁</div>
+        <h3>Loyalty Program</h3>
+        <p>Free first 10 mins. Earn rewards with every charge. Unlock exclusive perks.</p>
+      </div>
+
+      <div class="amenity-card" onclick="openAmenityModal('culture')" style="cursor: pointer;">
+        <div class="amenity-icon">🎨</div>
+        <h3>Local Culture</h3>
+        <p>Murals, installations, performances. Every station celebrates Serendell's identity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMMUNITY ─── -->
+<section class="section community-section" id="community">
+  <div class="section-inner">
+    <div class="section-tag">🤝 Community Leaders</div>
+    <h2>Built With & For<br/>Real People</h2>
+    <p class="lead">Every PowerShift hub is co-designed with local leaders who understand their communities. We build WITH, not IN.</p>
+
+    <div class="community-grid">
+      <div class="community-card">
+        <div class="card-image" style="background: linear-gradient(135deg, #1a3a2a 0%, #0f2020 100%); display: flex; align-items: center; justify-content: center;"><div style="text-align:center"><div style="font-size:60px;margin-bottom:10px">🌍</div><div style="color:var(--green);font-weight:700;font-size:16px">Indigenous Leader</div></div></div>
+        <div class="card-body">
+          <div class="card-tag">🤝 Indigenous Partnership</div>
+          <h3>Chief Elena Ramirez</h3>
+          <p>Chief Ramirez ensures PowerShift respects culturally significant Serendell lands. Through our Community Advisory Council, she guides consultation on charging station placement to honor community values and heritage.</p>
+          <div class="card-person">
+            <div class="person-avatar">ER</div>
+            <div>
+              <div class="person-name">Chief Elena Ramirez</div>
+              <div class="person-role">Indigenous Leader</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="community-card">
+        <div class="card-image" style="background: linear-gradient(135deg, #1a3a2a 0%, #0f2020 100%); display: flex; align-items: center; justify-content: center;"><div style="text-align:center"><div style="font-size:60px;margin-bottom:10px">⚡</div><div style="color:var(--green);font-weight:700;font-size:16px">Power Development</div></div></div>
+        <div class="card-body">
+          <div class="card-tag">🔋 Grid Modernization</div>
+          <h3>Benjamin Alvarez</h3>
+          <p>Benjamin leads grid modernization for Serendell's coastal renewable infrastructure. PowerShift partners with him to integrate solar, tidal/wave energy, and smart grid technology for sustainable EV growth.</p>
+          <div class="card-person">
+            <div class="person-avatar">BA</div>
+            <div>
+              <div class="person-name">Benjamin Alvarez</div>
+              <div class="person-role">Head of Development, Serendell Power</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="community-card">
+        <div class="card-image" style="background: linear-gradient(135deg, #1a3a2a 0%, #0f2020 100%); display: flex; align-items: center; justify-content: center;"><div style="text-align:center"><div style="font-size:60px;margin-bottom:10px">👩🏽‍💻</div><div style="color:var(--green);font-weight:700;font-size:16px">Tech & Innovation</div></div></div>
+        <div class="card-body">
+          <div class="card-tag">⚡ Innovation Hub</div>
+          <h3>Priya Sharma</h3>
+          <p>Designed Serendell's smart charging system integrating solar + hydropower. Her innovations enable 24/7 renewable charging capacity.</p>
+          <div class="card-person">
+            <div class="person-avatar">PS</div>
+            <div>
+              <div class="person-name">Priya Sharma</div>
+              <div class="person-role">Tech Lead, Serendell</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SUSTAINABILITY ─── -->
+<section class="section sustain-section" id="sustainability">
+  <div class="section-inner">
+    <div class="sustain-grid">
+      <!-- Day in the Life Video Experience -->
+      <div class="sustain-visual video-experience" id="dayInLifeVideo">
+        <div class="video-container">
+          <!-- Scene 1: Arrival -->
+          <div class="video-scene scene-1 active">
+            <div class="scene-content">
+              <div class="scene-emoji">🚗</div>
+              <div class="scene-text">
+                <h3>Driver Arrives</h3>
+                <p>Pull up to PowerShift station</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 2: Charging -->
+          <div class="video-scene scene-2">
+            <div class="scene-content">
+              <div class="scene-emoji">⚡</div>
+              <div class="scene-text">
+                <h3>Plug In EV</h3>
+                <p>Charge in 30 minutes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 3: Food -->
+          <div class="video-scene scene-3">
+            <div class="scene-content">
+              <div class="scene-emoji">🍔</div>
+              <div class="scene-text">
+                <h3>Grab Fresh Food</h3>
+                <p>Order local café favorites</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 4: WiFi -->
+          <div class="video-scene scene-4">
+            <div class="scene-content">
+              <div class="scene-emoji">📶</div>
+              <div class="scene-text">
+                <h3>Connect to Free WiFi</h3>
+                <p>Stream, work, video call</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 5: Ready -->
+          <div class="video-scene scene-5">
+            <div class="scene-content">
+              <div class="scene-emoji">✅</div>
+              <div class="scene-text">
+                <h3>Fully Charged & Ready</h3>
+                <p>Time to hit the road</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 6: Points -->
+          <div class="video-scene scene-6">
+            <div class="scene-content">
+              <div class="scene-emoji">📱</div>
+              <div class="scene-text">
+                <h3>Check Your Points</h3>
+                <p>250 points earned • Halfway to free charge!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Controls -->
+          <div class="video-controls">
+            <button class="video-btn play-btn" onclick="toggleVideoPlayback()">▶</button>
+            <div class="video-progress">
+              <div class="progress-bar" id="videoProgress"></div>
+            </div>
+            <div class="scene-counter"><span id="currentScene">1</span>/6</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag">🌿 Regenerative Design</div>
+        <h2>Power Without Compromise</h2>
+        <p class="lead">Every PowerShift station is designed to restore more than it consumes—from solar + hydropower to forest restoration.</p>
+
+        <div class="sustain-list">
+          <div class="sustain-item">
+            <div class="sustain-icon">☀️💧</div>
+            <div class="sustain-text">
+              <strong>Solar + Coastal Hydropower</strong>
+              On-site solar panels + tidal/river hydropower harness natural forces. Battery storage enables zero-grid charging 24/7.
+            </div>
+          </div>
+          <div class="sustain-item">
+            <div class="sustain-icon">♻️</div>
+            <div class="sustain-text">
+              <strong>Zero-Waste Construction</strong>
+              Eco-certified materials, 100% recycled steel, low-VOC finishes. Zero construction waste to landfill.
+            </div>
+          </div>
+          <div class="sustain-item">
+            <div class="sustain-icon">🌾</div>
+            <div class="sustain-text">
+              <strong>Native Plant Restoration</strong>
+              Every station restores local ecosystems. Drought-resistant natives replace monoculture lawns.
+            </div>
+          </div>
+          <div class="sustain-item">
+            <div class="sustain-icon">🌍</div>
+            <div class="sustain-text">
+              <strong>Carbon Negative by 2027</strong>
+              Our entire network removes more CO₂ than it produces. Forest restoration + renewable energy + job creation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Power<span style="color:var(--green)">Shift</span></span>
+      <p>Serendell's coastal clean energy network. Powered by communities. Powered by nature. 100% renewable, 300+ green jobs, zero compromise on the planet.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serendell Hubs</h4>
+      <ul>
+        <li><a href="#">Coastal Hub</a></li>
+        <li><a href="#">Forest Hub</a></li>
+        <li><a href="#">Coming Soon</a></li>
+        <li><a href="#">Plan Your Trip</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#">Become a Leader</a></li>
+        <li><a href="#">Jobs & Training</a></li>
+        <li><a href="#">Impact Stories</a></li>
+        <li><a href="#">Partnerships</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">News & Press</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The PowerShift. Serendell. All rights reserved.</span>
+    <span>Privacy &nbsp;·&nbsp; Terms &nbsp;·&nbsp; Accessibility</span>
+  </div>
+</footer>
+
+<!-- ─── CHATBOT ─── -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">⚡</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">⚡</div>
+    <div class="chat-header-text">
+      <strong>PowerShift AI</strong>
+      <span>● Online & Ready</span>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg msg-bot">
+      Hey! 👋 I'm here to help with charging, Serendell details, conservation jobs, or anything PowerShift. What can I help?
+    </div>
+  </div>
+
+  <div class="chat-suggestions">
+    <button class="suggestion-chip" onclick="sendSuggestion('Tell me about Serendell')">Serendell Info</button>
+    <button class="suggestion-chip" onclick="sendSuggestion('How does charging work?')">Charging</button>
+    <button class="suggestion-chip" onclick="sendSuggestion('Conservation jobs')">Jobs</button>
+  </div>
+
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Ask me anything..." />
+    <button class="chat-send" onclick="sendMessage()">→</button>
+  </div>
+</div>
+
+<!-- ─── SCRIPTS ─── -->
+<script>
+  const chatResponses = {
+    'serendell': 'Serendell is our coastal + forest region with 2 active PowerShift hubs: Coastal Hub & Forest Hub. We\'ve created 300+ conservation jobs combining charging station maintenance with ecosystem restoration. Solar + hydropower power everything!',
+    'charging': 'Our 350kW DC fast chargers fully charge an EV in 30 minutes. 100% powered by solar panels + coastal hydropower. Real-time app monitoring shows your exact charge time, energy cost, and carbon offset.',
+    'jobs': 'We created 1,200+ jobs across all regions. In Serendell specifically, 300+ conservation stewards maintain stations while restoring native forests. Paid training provided. It\'s meaningful work for the planet.',
+    'conservation': 'Forest stewards in Serendell do dual-role work: maintain PowerShift infrastructure + restore ecosystems. 300+ positions created. Every station is surrounded by native plants, supporting wildlife and carbon sequestration.',
+    'amenities': 'Every PowerShift hub has: free WiFi, food/drinks, rest pods, local vendor markets, clean bathrooms, loyal rewards program (free first 10 mins). Stations are community gathering spaces, not just chargers.',
+    'default': 'Great question! Ask me about Serendell, charging speeds, conservation jobs, sustainability, amenities, or community impact. I know a lot! 💚'
+  };
+
+  function findResponse(text) {
+    const lower = text.toLowerCase();
+    for (const key in chatResponses) {
+      if (lower.includes(key)) return chatResponses[key];
+    }
+    return chatResponses.default;
+  }
+
+  let chatOpen = false;
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatWindow').classList.toggle('open');
+    if (chatOpen) {
+      document.querySelector('.chat-badge').style.display = 'none';
+      document.getElementById('chatInput').focus();
+    }
+  }
+
+  function sendSuggestion(text) {
+    document.getElementById('chatInput').value = text;
+    sendMessage();
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+
+    const msgs = document.getElementById('chatMessages');
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg msg-user';
+    userMsg.textContent = text;
+    msgs.appendChild(userMsg);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    setTimeout(() => {
+      const botMsg = document.createElement('div');
+      botMsg.className = 'msg msg-bot';
+      botMsg.textContent = findResponse(text);
+      msgs.appendChild(botMsg);
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 400);
+  }
+
+  document.getElementById('chatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // Animated counters
+  const counters = document.querySelectorAll('[data-target]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.target;
+        let count = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          count = Math.min(count + step, target);
+          el.textContent = Math.floor(count).toLocaleString();
+          if (count >= target) clearInterval(timer);
+        }, 18);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  counters.forEach(c => observer.observe(c));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Charging simulator
+  let isCharging = false;
+  let batteryLevel = 0;
+
+  function startCharging() {
+    if (isCharging) return;
+    chargeCompleted = false;
+    isCharging = true;
+    document.querySelector('.charge-btn').classList.add('active');
+
+    // Activate charging animations
+    const carSvg = document.querySelector('.car-svg');
+    const chargingPlug = document.querySelector('.charging-plug');
+    const chargingParticles = document.querySelector('.charging-particles');
+
+    if (carSvg) carSvg.classList.add('charging');
+    if (chargingPlug) chargingPlug.classList.add('active');
+    if (chargingParticles) chargingParticles.classList.add('active');
+
+    const interval = setInterval(() => {
+      batteryLevel = Math.min(batteryLevel + 2.5, 100);
+      updateCharger();
+      if (batteryLevel >= 100) {
+        clearInterval(interval);
+        isCharging = false;
+        document.querySelector('.charge-btn').classList.remove('active');
+
+        // Deactivate animations
+        if (carSvg) carSvg.classList.remove('charging');
+        if (chargingPlug) chargingPlug.classList.remove('active');
+        if (chargingParticles) chargingParticles.classList.remove('active');
+
+        // Award loyalty points after a brief delay
+        setTimeout(() => awardLoyaltyPoints(pointsPerCharge), 300);
+      }
+    }, 300);
+  }
+
+  function stopCharging() {
+    isCharging = false;
+    document.querySelector('.charge-btn').classList.remove('active');
+
+    // Deactivate animations
+    const carSvg = document.querySelector('.car-svg');
+    const chargingPlug = document.querySelector('.charging-plug');
+    const chargingParticles = document.querySelector('.charging-particles');
+
+    if (carSvg) carSvg.classList.remove('charging');
+    if (chargingPlug) chargingPlug.classList.remove('active');
+    if (chargingParticles) chargingParticles.classList.remove('active');
+  }
+
+  function resetCharging() {
+    stopCharging();
+    batteryLevel = 0;
+    chargeCompleted = false;
+    updateCharger();
+  }
+
+  function updateCharger() {
+    const fillWidth = (batteryLevel / 100) * 114;
+    document.querySelector('.battery-fill').setAttribute('width', fillWidth);
+    document.querySelector('.battery-percent').textContent = Math.round(batteryLevel) + '%';
+    const timeLeft = Math.round((100 - batteryLevel) * 0.3);
+    document.querySelector('.time-left').textContent = timeLeft + ' min';
+    document.querySelector('.power-output').textContent = (isCharging ? 350 : 0) + ' kW';
+  }
+
+  // Loyalty Program
+  let loyaltyPoints = 0;
+  const pointsNeededForFreeCharge = 5000;
+  const pointsPerCharge = 200;
+  let loyaltyModalOpen = false;
+  let chargeCompleted = false;
+
+  function toggleLoyaltyModal() {
+    loyaltyModalOpen = !loyaltyModalOpen;
+    const modal = document.getElementById('loyaltyModal');
+    modal.classList.toggle('open', loyaltyModalOpen);
+  }
+
+  function awardLoyaltyPoints(amount) {
+    if (!chargeCompleted) {
+      chargeCompleted = true;
+      loyaltyPoints += amount;
+      updateLoyaltyDisplay();
+
+      if (loyaltyPoints >= pointsNeededForFreeCharge) {
+        setTimeout(() => {
+          alert('🎉 Congratulations! You earned a FREE CHARGE! Your loyalty points have been reset.');
+          redeemFreeCharge();
+        }, 500);
+      }
+    }
+  }
+
+  function updateLoyaltyDisplay() {
+    const pointsEl = document.getElementById('loyaltyPoints');
+    const points2El = document.getElementById('loyaltyPoints2');
+    const progressBar = document.getElementById('loyaltyProgress');
+    const statusEl = document.getElementById('loyaltyStatus');
+
+    if (pointsEl) pointsEl.textContent = loyaltyPoints.toLocaleString();
+    if (points2El) points2El.textContent = loyaltyPoints.toLocaleString();
+    if (progressBar) progressBar.style.width = (loyaltyPoints / pointsNeededForFreeCharge * 100) + '%';
+
+    if (statusEl) {
+      const remaining = pointsNeededForFreeCharge - loyaltyPoints;
+      if (remaining > 0) {
+        statusEl.textContent = `${remaining.toLocaleString()} points until FREE CHARGE!`;
+      } else {
+        statusEl.textContent = 'Free charge earned! Start your next session.';
+      }
+    }
+  }
+
+  function redeemFreeCharge() {
+    loyaltyPoints = 0;
+    chargeCompleted = false;
+    updateLoyaltyDisplay();
+  }
+
+  // WiFi Access
+  let wiFiModalOpen = false;
+  let wiFiCustomerVerified = false;
+
+  function initWiFiAccess() {
+    wiFiModalOpen = true;
+    wiFiCustomerVerified = false;
+    const modal = document.getElementById('wiFiModal');
+    modal.classList.add('open');
+    showWiFiStep('verify');
+  }
+
+  function showWiFiStep(step) {
+    const verifyStep = document.getElementById('wiFiVerify');
+    const passwordStep = document.getElementById('wiFiPassword');
+    const signupStep = document.getElementById('wiFiSignup');
+
+    if (verifyStep) verifyStep.style.display = step === 'verify' ? 'block' : 'none';
+    if (passwordStep) passwordStep.style.display = step === 'password' ? 'block' : 'none';
+    if (signupStep) signupStep.style.display = step === 'signup' ? 'block' : 'none';
+  }
+
+  function verifyCustomer(isCustomer) {
+    if (isCustomer) {
+      wiFiCustomerVerified = true;
+      showWiFiStep('password');
+    } else {
+      showWiFiStep('signup');
+    }
+  }
+
+  function closeWiFiModal() {
+    wiFiModalOpen = false;
+    const modal = document.getElementById('wiFiModal');
+    modal.classList.remove('open');
+  }
+
+  function copyWiFiPassword() {
+    const password = 'POWERSHIFTFORTHEWIN';
+    navigator.clipboard.writeText(password).then(() => {
+      alert('Password copied! Connect to "PowerShift" network now.');
+      closeWiFiModal();
+    });
+  }
+
+  // Day in the Life Video Experience
+  let videoCurrentScene = 1;
+  let videoPlaying = true;
+  let videoInterval = null;
+  const totalVideoScenes = 6;
+  const sceneDisplayTime = 3000; // 3 seconds per scene
+
+  function initializeVideo() {
+    startVideoPlayback();
+  }
+
+  function startVideoPlayback() {
+    videoPlaying = true;
+    updateVideoPlayButton();
+
+    if (videoInterval) clearInterval(videoInterval);
+
+    videoInterval = setInterval(() => {
+      nextVideoScene();
+    }, sceneDisplayTime);
+  }
+
+  function stopVideoPlayback() {
+    videoPlaying = false;
+    updateVideoPlayButton();
+    if (videoInterval) clearInterval(videoInterval);
+  }
+
+  function toggleVideoPlayback() {
+    if (videoPlaying) {
+      stopVideoPlayback();
+    } else {
+      startVideoPlayback();
+    }
+  }
+
+  function nextVideoScene() {
+    videoCurrentScene++;
+    if (videoCurrentScene > totalVideoScenes) {
+      videoCurrentScene = 1;
+    }
+    updateVideoScene();
+  }
+
+  function updateVideoScene() {
+    // Hide all scenes
+    document.querySelectorAll('.video-scene').forEach(scene => {
+      scene.classList.remove('active');
+    });
+
+    // Show current scene
+    const currentScene = document.querySelector(`.scene-${videoCurrentScene}`);
+    if (currentScene) {
+      currentScene.classList.add('active');
+    }
+
+    // Update progress bar
+    const progress = (videoCurrentScene / totalVideoScenes) * 100;
+    const progressBar = document.getElementById('videoProgress');
+    if (progressBar) {
+      progressBar.style.width = progress + '%';
+    }
+
+    // Update scene counter
+    const sceneCounter = document.getElementById('currentScene');
+    if (sceneCounter) {
+      sceneCounter.textContent = videoCurrentScene;
+    }
+  }
+
+  function updateVideoPlayButton() {
+    const playBtn = document.querySelector('.play-btn');
+    if (playBtn) {
+      playBtn.textContent = videoPlaying ? '⏸' : '▶';
+    }
+  }
+
+  // Initialize video when page loads
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeVideo);
+  } else {
+    initializeVideo();
+  }
+
+  // Amenity Modals
+  let currentAmenityModal = null;
+
+  function openAmenityModal(type) {
+    // Close any currently open amenity modal
+    if (currentAmenityModal) {
+      const currentModal = document.getElementById(currentAmenityModal + 'Modal');
+      if (currentModal) currentModal.classList.remove('open');
+    }
+
+    // Open the requested modal
+    const modalId = type + 'Modal';
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.add('open');
+      currentAmenityModal = type;
+    }
+  }
+
+  function closeAmenityModal() {
+    if (currentAmenityModal) {
+      const modal = document.getElementById(currentAmenityModal + 'Modal');
+      if (modal) {
+        modal.classList.remove('open');
+      }
+      currentAmenityModal = null;
+    }
+  }
+</script>
+<!-- ─── LOYALTY PROGRAM MODAL ─── -->
+<div class="loyalty-modal" id="loyaltyModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🎁 Loyalty Rewards Program</h2>
+      <button onclick="toggleLoyaltyModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="loyalty-display">
+        <div class="points-large" id="loyaltyPoints">0</div>
+        <div class="points-label">Points Earned</div>
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="loyaltyProgress" style="width: 0%;"></div>
+        </div>
+        <div class="progress-text"><span id="loyaltyPoints2">0</span> / 5,000 points</div>
+      </div>
+      <div class="status-text" id="loyaltyStatus">Earn rewards with every charging session!</div>
+      <div class="loyalty-info">
+        <p><strong>How it works:</strong></p>
+        <ul>
+          <li>Every completed charge = 200 points</li>
+          <li>Reach 5,000 points = 1 FREE CHARGE</li>
+          <li>Points never expire at active stations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── WIFI ACCESS MODAL ─── -->
+<div class="wifi-modal" id="wiFiModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>📶 Free High-Speed WiFi</h2>
+      <button onclick="closeWiFiModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Verification Step -->
+      <div id="wiFiVerify" style="display: block;">
+        <div class="wifi-question">Are you a PowerShift customer?</div>
+        <div class="wifi-buttons">
+          <button class="btn-yes" onclick="verifyCustomer(true)">Yes, I'm a Customer</button>
+          <button class="btn-no" onclick="verifyCustomer(false)">Not Yet</button>
+        </div>
+      </div>
+
+      <!-- Password Step -->
+      <div id="wiFiPassword" style="display: none;">
+        <div class="wifi-header">Network: <strong>PowerShift</strong></div>
+        <div class="password-box">
+          <div class="password-label">Password:</div>
+          <div class="password-display">POWERSHIFTFORTHEWIN</div>
+        </div>
+        <p class="password-info">Enter this password to connect to our network</p>
+        <button class="btn-copy" onclick="copyWiFiPassword()">Copy Password & Close</button>
+        <button class="btn-back" onclick="verifyCustomer(null)">← Back</button>
+      </div>
+
+      <!-- Signup Step -->
+      <div id="wiFiSignup" style="display: none;">
+        <div class="signup-message">
+          <p>🌱 Join PowerShift today!</p>
+          <p>Sign up at any of our 4 active charging stations to become a member and access exclusive benefits including:</p>
+          <ul>
+            <li>Free High-Speed WiFi</li>
+            <li>Loyalty Rewards Program</li>
+            <li>Discounted Charging Rates</li>
+            <li>Priority Station Access</li>
+          </ul>
+        </div>
+        <button class="btn-back" onclick="verifyCustomer(true)">← Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── AMENITY MODALS ─── -->
+<div class="amenity-modal" id="foodModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🍔 Food & Drinks</h2>
+      <button onclick="closeAmenityModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Grab fresh coffee, snacks, or a full meal. Our partnered vendors offer diverse cuisines while you charge. Enjoy dining options ranging from quick bites to sit-down meals.</p>
+      <div class="amenity-features">
+        <div class="feature-item">☕ Coffee & snacks</div>
+        <div class="feature-item">🍽️ Fresh meals</div>
+        <div class="feature-item">🌮 Multiple cuisines</div>
+        <div class="feature-item">⚡ Quick service</div>
+      </div>
+      <button class="amenity-btn" onclick="alert('Menu coming soon!')">View Menu</button>
+    </div>
+  </div>
+</div>
+
+<div class="amenity-modal" id="seatingModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🪑 Comfortable Seating</h2>
+      <button onclick="closeAmenityModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Relax in our ergonomic lounge areas designed for rest. Charge your device and unwind while your car charges. Perfect for long commutes.</p>
+      <div class="amenity-features">
+        <div class="feature-item">🪑 Ergonomic chairs</div>
+        <div class="feature-item">🔌 USB charging ports</div>
+        <div class="feature-item">🤫 Quiet zones</div>
+        <div class="feature-item">❄️ Temperature control</div>
+      </div>
+      <button class="amenity-btn" onclick="alert('Booking system coming soon!')">Book a Spot</button>
+    </div>
+  </div>
+</div>
+
+<div class="amenity-modal" id="facilitiesModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🚻 Full Facilities</h2>
+      <button onclick="closeAmenityModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Restrooms, showers, and wellness amenities. Take a break and freshen up during your charging session.</p>
+      <div class="amenity-features">
+        <div class="feature-item">🧼 Clean restrooms</div>
+        <div class="feature-item">🚿 Showers available</div>
+        <div class="feature-item">💆 Wellness rooms</div>
+        <div class="feature-item">🏥 First-aid station</div>
+      </div>
+      <button class="amenity-btn" onclick="alert('Reservations available at station!')">Reserve Shower</button>
+    </div>
+  </div>
+</div>
+
+<div class="amenity-modal" id="marketModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🛍️ Vendor Market</h2>
+      <button onclick="closeAmenityModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Browse local artisan goods, crafts, and retail from Serendell community vendors. Support local businesses while you wait.</p>
+      <div class="amenity-features">
+        <div class="feature-item">🎨 Local crafts</div>
+        <div class="feature-item">✨ Artisan products</div>
+        <div class="feature-item">🤝 Community support</div>
+        <div class="feature-item">🔄 Rotating vendors</div>
+      </div>
+      <button class="amenity-btn" onclick="alert('Vendor directory available at station!')">Browse Vendors</button>
+    </div>
+  </div>
+</div>
+
+<div class="amenity-modal" id="restModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>😴 Rest Pods</h2>
+      <button onclick="closeAmenityModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Private sleeping pods for those needing a quick nap or rest break. Modern, clean, and privacy-focused design.</p>
+      <div class="amenity-features">
+        <div class="feature-item">🛏️ Private booths</div>
+        <div class="feature-item">❄️ Climate-controlled</div>
+        <div class="feature-item">🌟 Premium bedding</div>
+        <div class="feature-item">⏱️ 15-60 min sessions</div>
+      </div>
+      <button class="amenity-btn" onclick="alert('Reservation system live!')">Reserve Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="amenity-modal" id="cultureModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🎨 Local Culture</h2>
+      <button onclick="closeAmenityModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Experience Serendell's vibrant culture. Art installations, local music, and cultural exhibits celebrating indigenous heritage and community creativity.</p>
+      <div class="amenity-features">
+        <div class="feature-item">🎵 Live performances</div>
+        <div class="feature-item">🖼️ Art galleries</div>
+        <div class="feature-item">🎭 Cultural exhibits</div>
+        <div class="feature-item">👥 Community showcases</div>
+      </div>
+      <button class="amenity-btn" onclick="alert('Events calendar at station!')">See Schedule</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Loyalty Modal Styles */
+  .loyalty-modal {
+    position: fixed;
+    bottom: 110px;
+    right: 32px;
+    width: 90%;
+    max-width: 420px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9) translateY(30px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+  }
+
+  .loyalty-modal.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .loyalty-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .loyalty-modal .modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text);
+  }
+
+  .loyalty-modal .modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .loyalty-modal .modal-close:hover {
+    color: var(--green);
+  }
+
+  .loyalty-modal .modal-body {
+    padding: 32px 24px;
+  }
+
+  .loyalty-display {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .points-large {
+    font-size: 56px;
+    color: var(--green);
+    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .points-label {
+    font-size: 14px;
+    color: #888;
+    margin-top: 8px;
+  }
+
+  .progress-container {
+    margin: 24px 0;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #f0f0f0;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--green-dark));
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+
+  .progress-text {
+    font-size: 13px;
+    color: #666;
+    margin-top: 8px;
+    text-align: right;
+  }
+
+  .status-text {
+    text-align: center;
+    font-size: 15px;
+    color: var(--green);
+    font-weight: 600;
+    margin: 16px 0;
+  }
+
+  .loyalty-info {
+    background: #f9f9f9;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-top: 20px;
+  }
+
+  .loyalty-info p {
+    margin: 0 0 12px 0;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .loyalty-info ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #666;
+  }
+
+  .loyalty-info li {
+    margin: 6px 0;
+    line-height: 1.5;
+  }
+
+  /* WiFi Modal Styles */
+  .wifi-modal {
+    position: fixed;
+    bottom: 110px;
+    right: 32px;
+    width: 90%;
+    max-width: 420px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9) translateY(30px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+  }
+
+  .wifi-modal.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .wifi-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .wifi-modal .modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text);
+  }
+
+  .wifi-modal .modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  .wifi-modal .modal-close:hover {
+    color: var(--green);
+  }
+
+  .wifi-modal .modal-body {
+    padding: 28px 24px;
+  }
+
+  .wifi-question {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .wifi-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-yes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 197, 122, 0.3);
+  }
+
+  .btn-no {
+    background: #f0f0f0;
+    color: var(--text);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-no:hover {
+    background: #e8e8e8;
+  }
+
+  .wifi-header {
+    text-align: center;
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  .password-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f7ff 100%);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .password-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .password-display {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green);
+    font-family: 'Courier New', monospace;
+    word-break: break-all;
+    letter-spacing: 1px;
+  }
+
+  .password-info {
+    font-size: 14px;
+    color: #666;
+    margin: 16px 0;
+    text-align: center;
+  }
+
+  .btn-copy {
+    width: 100%;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+  }
+
+  .btn-copy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 197, 122, 0.3);
+  }
+
+  .btn-back {
+    width: 100%;
+    background: #f0f0f0;
+    color: var(--text);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-back:hover {
+    background: #e8e8e8;
+  }
+
+  .signup-message {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .signup-message p {
+    margin: 12px 0;
+  }
+
+  .signup-message p:first-child {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .signup-message ul {
+    margin: 16px 0;
+    padding-left: 24px;
+  }
+
+  .signup-message li {
+    margin: 8px 0;
+  }
+
+  /* ─── AMENITY MODAL STYLES ─── */
+  .amenity-modal {
+    position: fixed;
+    bottom: 110px;
+    right: 32px;
+    width: 90%;
+    max-width: 420px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9) translateY(30px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+  }
+
+  .amenity-modal.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .amenity-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .amenity-modal .modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text);
+  }
+
+  .amenity-modal .modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .amenity-modal .modal-close:hover {
+    color: var(--green);
+  }
+
+  .amenity-modal .modal-body {
+    padding: 28px 24px;
+  }
+
+  .amenity-modal .modal-body p {
+    font-size: 14px;
+    color: var(--gray-mid);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .amenity-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .feature-item {
+    background: linear-gradient(135deg, rgba(0,197,122,0.08), rgba(0,197,122,0.04));
+    border: 1px solid rgba(0,197,122,0.2);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    color: var(--text);
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .amenity-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .amenity-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 197, 122, 0.3);
+  }
+
+  @media (max-width: 480px) {
+    .loyalty-modal, .wifi-modal, .amenity-modal {
+      width: 95%;
+      bottom: 20px;
+      right: 2.5%;
+    }
+  }
+</style>
+
+</body>
+</html>
